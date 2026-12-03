@@ -1,0 +1,56 @@
+# Template: "The office rival" (mockumentary sketch: impossible quota, secret weapon, quota goes up)
+
+Reference: Instagram reel DdJzdh7ymHR (96.7 s, 1080x1920, 24 fps, 59 shots, about 1.6 s per shot, sponsored by
+an AI-avatar video tool). This spec records the *format*. The prototype uses new characters, a different
+workplace and product, new lines, and no audio or footage from the reference.
+
+## Why it works
+A workplace everyone recognises, a boss with a celebration prop, one colleague who is impossibly productive
+and two who are drowning. The audience wants the same answer the two strugglers want: how is the star doing
+it? The product is the answer, shown on the star's screen and explained in one sentence by a character, not
+a narrator. The last joke (the boss just raises the quota) lets the ad end on a laugh instead of a pitch.
+
+## Cast, costume, set
+- Boss: stands, moves, shouts encouragement, owns a loud celebration prop (reference: a gong and mallet; the
+  prop carries the sponsor's logo in the final shot).
+- Star: seated, relaxed, barely speaks: two short victory shouts.
+- Struggler A: on the phone, giving things away to clients. Struggler B: existential, questions the job itself.
+- Costume: office-casual "uniform" of the industry being teased (reference: fleece vests and headsets).
+- Set: a real open office, shot handheld like a mockumentary: quick reframes, shallow depth of field,
+  foreground bodies wiping the frame, close-ups from desk height.
+
+## Beats (reference timings)
+| # | Time | Shots | What happens | Line shape |
+|---|---|---|---|---|
+| 1 Win | 0-5 | 3 | star throws a fist up: closed N; boss hits the prop and cheers | "I just [did N]!" / "Let's go, [name]!" |
+| 2 Struggler A | 5-11 | 3 | A on the phone, conceding everything | three escalating concessions, last one absurdly personal |
+| 3 Pressure A | 11-19 | 7 | boss asks A's numbers; A is at 3; "I don't know how [star] does it"; boss: the work will not do itself, "Do better!" | question / tiny number / envy / slogan |
+| 4 Pressure B | 19-36 | 8 | boss asks B for status; B: huge effort, zero result, "what's the point", doubts the business; boss: "[X] is the point!", sets quota 2N by end of day; B: "how?" | longest single speech of the piece (about 8 s) belongs to B |
+| 5 Win again | 38-42 | 6, about 0.7 s each | star hits 2N; prop; three rapid "Let's go!" cuts | fastest cutting in the piece |
+| 6 Gossip | 42-54 | 7 | A and B huddle: how? A has heard a rumour that points at the product's output; B: "that would take months" | rumour = the product's result, not its name |
+| 7 Spying | 54-63 | 6 | they creep to the star's desk; over-the-shoulder; product screen insert | almost no dialogue: "Look. Just look." |
+| 8 Reveal | 63-72 | 5 | screen shows the product at work; A/B name it and explain it in one sentence | "[She]'s using [product]. It [does the one thing]." |
+| 9 Adoption | 72-85 | 5 | B types furiously; keyboard close-up; B's own result on screen | montage, one line from the screen |
+| 10 Both win | 85-90 | 5 | A and B both hit N | "I hit N!" / "Me too!" |
+| 11 Button | 90-97 | 3 | boss celebrates, then: new quota is 5N; prop close-up with logo | "Your new quota is 5N! Keep it up!" |
+
+## Graphics (measured at 1080x1920)
+- Title: one line, bold serif, black on a white rounded box, about 88% of frame width, y = 66% of height,
+  on screen for beat 1-2 only (about 6 s).
+- Subtitles: every spoken line, 1-4 words at a time, small white bold sans (about 40-46 px) with thin black
+  outline, centred at y = 72-74% of height, sentence case, no colour, no animation.
+- Screen inserts: the product's real interface, full-frame or over the shoulder.
+
+## Sound
+Sync dialogue, the prop (gong) as the only recurring effect. The reference drops to about -44 dB between
+lines, so there is no loud music bed; I could not listen, so a person should confirm whether there is quiet music.
+
+## Slots to change per product
+| Slot | Where | Prototype value |
+|---|---|---|
+| Workplace + title | edit.json title | "Working at an Ad Agency in 2026" |
+| Cast | refs.json | boss (orange vest), star Priya, Gus, Lena |
+| Celebration prop | s*.txt style block | brass bell on the wall |
+| Unit of work, N | s1-s6.txt | "ads", 100 -> 200 -> quota 500 |
+| Product name + one-sentence explanation | s5.txt | "She's using AdMill. It makes the whole video ad from a product link. Presenter and all." (AdMill is a placeholder name) |
+| Product screen | edit.json product | drawn mock interface |

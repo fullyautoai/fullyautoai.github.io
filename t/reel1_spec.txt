@@ -1,0 +1,56 @@
+# Template: "POV: one simple thing at work" (multi-character fast-cut sketch with product rescue)
+
+Reference: Instagram reel Dd9JIhLIEp3 (45.8 s, 1080x1920, 40 shots, about 1.15 s per shot, sponsored by a
+headset brand). This spec records the *format*. The prototype uses new characters, new lines, a different
+product (a fictional cold-brew can) and no audio from the reference.
+
+## Why it works
+A relatable "POV" title, a hero trying to do one simple thing, and interruptions that escalate every two
+seconds. The product arrives two-thirds in as the hero's desperate grab, not as a pitch. The payoff is the
+hero perfectly calm in a tight "video call" frame while the wide shots behind him escalate to absurdity
+(cleaning, party, fire). The brand name is spoken once, in the very last line.
+
+## Cast, costume, set (reference -> what to keep)
+- Hero: plain pastel shirt, earbuds, seated at a desk, always centre frame. Keep: one calm, plain-dressed hero.
+- 3 coworkers: in the reference they are all the same performer in obvious wigs/glasses/cardigans (a comedy
+  device). Keep: 2-3 loud, instantly readable types (the phone shouter, the chatty one). The prototype uses
+  distinct AI characters instead of one performer in wigs, because distinct faces stay consistent in generation.
+- Boss: only ever seen on the hero's video call.
+- Extras for one-shot gags: someone already inside the "private room"; a cleaner; party guests.
+- Set: bright open-plan office with cubicles and windows (reference is a composited/virtual office backdrop).
+
+## Beats (reference timings)
+| # | Time | Shots | What happens | Text / graphics | Sound |
+|---|---|---|---|---|---|
+| 1 Hook | 0.0-6.7 | 6, about 1.1 s each | Hero on a call at his desk; loud coworker interrupts; strict A/B ping-pong: hero medium shot <-> coworker extreme wide-angle close-up, coworker closer each time | title, 2 lines, white with dark edge, top of frame, on for the whole beat then gone | sync dialogue only; coworker shouts, hero mutters |
+| 2 Pile-on | 6.7-11.5 | 4 | second coworker appears at hero's shoulder with small talk; first coworker reacts to it; hero now boxed in by two bodies | none | overlapping talk |
+| 3 Escape gag | 11.5-13.6 | 3 | hard cut to an empty phone booth; cut back to hero; booth again: someone is already in it | plain red label naming the room over shot 1 only | near silence on the booth (contrast) |
+| 4 Stakes | 13.6-24.7 | 13, under 1 s each | boss on the laptop call hands over to the hero and asks if he is there; hero panics as a third coworker joins on a phone; hands hammering the keyboard; laptop "Audio settings" screen insert | laptop screen mock-ups; settings screen | boss's clean voice vs office noise |
+| 5 Product grab | 24.7-31.2 | 4 | hero snatches the product from a coworker: "give me that" / "mine? why?" / one-line reason = the product's key feature; puts it on | product close-up, front-on, 1.8 s | 3-line exchange |
+| 6 Payoff | 31.2-45.8 | 10, alternating | A: tight call-view of hero, serene, delivering a bland status update, call toolbar at bottom of frame. B: wide shots, chaos escalating each time (cleaner -> party with decorations -> office on fire). Last A shot: brand name in the final sentence | call toolbar + corner label on every A shot | hero's voice stays clean in A and B; B adds its own noise |
+
+Pacing rules: no shot longer than about 4 s; dialogue shots 1.5-3 s; reaction shots under 1.2 s; hard cuts only.
+Camera: locked off in every shot. Coworker close-ups are wide-angle and too close (comic distortion); hero
+shots are neutral. No captions/subtitles in the reference: only the title, the red label and the screen graphics.
+
+## Graphics (measured at 1080x1920)
+- Title: 2 lines, white sans semi-bold about 86 px, dark outline, centred, y = 11-19% of height, beats 1 only.
+- Room label: red, regular weight, about 120 px, centred on the booth, first booth shot only.
+- Call view: dark toolbar across the bottom (icons + labels), small name tag above it, corner badge top-left.
+- Settings insert: full-screen dark settings panel, 0.7-1 s, office noise continues underneath.
+
+## Sound
+Sync dialogue carries everything. The reference is never quiet (its lowest quarter-second is about -32 dB
+against a median of -17 dB), so something runs under the dialogue throughout: office ambience, light music,
+or both. I could not listen to it, so a person should confirm which, and whether there are stings or sound
+effects on the cuts. The prototype uses only the generated sync sound and ambience: no music, no added effects.
+
+## Slots to change per product
+| Slot | Where | Prototype value |
+|---|---|---|
+| Title | edit.json title.lines | "POV: one call in / an open office" |
+| Cast + product look | refs.json (one image prompt each) | hero Sam, Marge, Todd, boss Dana, BRRR can |
+| Beat 1-2 lines | seg1.txt | cat phone call; "how was the wedding?" |
+| Beat 3-5 lines + product grab | seg2.txt | "Give me that!" / "My cold brew? Why?" / "Because I need to lock in." |
+| Beat 6 update lines + chaos ladder + brand line | seg3.txt | on track / still open / "things are chill" / "Brrr Cold Brew. Stay unbothered." |
+| Cut list, labels, call names | edit.json clips | 21 clips |

@@ -1,0 +1,66 @@
+# Template: "Nth dial of the day" (single-take reaction skit)
+
+Reference: Instagram reel DfrtorhO-iI (16.0 s, 1080x1920, 30 fps, about 734k likes). This spec records the
+*format* (structure, pacing, framing, captions, sound). The prototype uses a new character, new words, a new
+voice and no audio from the reference.
+
+## Why it works
+One unbroken selfie shot. A worker doing a thankless task sets up the joke with two lines of on-screen text,
+an unseen person explodes at them, and the worker's only job is to react: try not to laugh, fail, say one
+deadpan line, then collapse behind a hand. The audience reads the unseen person's words as big one-word
+captions. No cuts, no music, no b-roll: it looks like a real phone video.
+
+## Shot
+| Item | Reference | Notes for re-use |
+|---|---|---|
+| Shots | 1 continuous take, 0 cuts | never cut; the "real" feel depends on it |
+| Camera | phone front camera propped low on the desk, tilted up about 20-30 degrees, locked off, wide lens | ceiling and a light panel visible at top of frame |
+| Framing | head in upper-middle third, shoulders/chest fill lower half | keep chest area plain: captions sit there |
+| Subject | one office worker, business-casual shirt, over-ear headset with boom mic, glasses (removed as a gesture) | any role with a headset/phone; glasses or another prop to fiddle with |
+| Set | small bland office: drop ceiling, fluorescent panel, beige wall, one dark object behind | avoid logos/screens |
+| Light/grade | flat overhead office light, no grade, phone look | no cinematic look |
+
+## Beats (reference timings, seconds)
+| # | Time | Picture | Sound | On-screen text |
+|---|---|---|---|---|
+| 1 Setup | 0.0-3.5 | bored, cheek on fist, eyes drifting; from ~2.0 starts lifting glasses off | near silence, room tone (one small sound in first 0.5 s) | two-line text box: line 1 = "Nth <task> of the day", line 2 = short self-deprecating line. On from frame 0, off at 3.5 |
+| 2 Explosion | 4.0-7.5 | glasses off, rubs eye, lips pressed, starts to crack up | unseen caller screams a 3-word demand, drawn out (about 1 word per 1.0-1.2 s), harsh phone-speaker sound | one-word captions, changes at 4.03 / 5.23 / 5.97 |
+| 3 Deadpan | 7.7-9.0 | grinning, says one short line to the caller | performer's own voice, half laughing, 6-7 words in ~1.2 s | captions, key words only (4 words; fillers skipped), about 0.25 s per word |
+| 4 Escalation | 9.2-14.9 | laughing, hand over face, peeks at camera, shakes head | caller rants faster: two sentences, ~11 words, 2-3 words per second, ends on a shouted sign-off | one-word captions, about 0.2-0.5 s each; last word of each sentence holds 0.5-1.1 s |
+| 5 Tag | 14.97-16.0 | still hiding face, laughing | laughter tail | single text box: "Follow for more" + crying emoji, replaces captions |
+
+Pacing rule of thumb: 3.5 s quiet setup, 3.5 s slow scream, 1.3 s reply, 5.5 s fast rant, 1 s tag.
+
+## Captions and text (measured at 1080x1920)
+- Top text box (beat 1): app-native "classic" style: near-black sans semi-bold (~58 px) on white rounded boxes,
+  one box per line, lines centred and stacked, centre at y = 68.5% of height. No animation, hard on/off.
+- Speech captions (beats 2-4): ONE word at a time, all caps, chunky comic display font, white fill, thin black
+  outline plus soft drop shadow, ~110 px, centred at y = 78% of height (over the chest). Each word pops on
+  exactly when it is spoken and stays until the next word. Both speakers use the same style (no colour coding).
+  Small filler words are skipped.
+- Tag box (beat 5): same white-box style as the top text, one line, at the caption position.
+
+## Sound
+- No music at all.
+- Caller: male, furious, band-limited like a phone/headset speaker (about 400 Hz-3 kHz), slightly clipped.
+- Performer: natural room recording: breath/sigh, suppressed laugh, one clear line, wheezing laugh.
+- Sound effects: none added in the reference. (Prototype adds a faint ringback tone + pick-up click in beat 1
+  so the phone call reads instantly; switch off with "ring_gain_db": -90.)
+
+## Visual effects
+None: no zooms, no transitions, no filters. The only motion graphics are the text boxes and the word pop.
+
+## Slots to change per product (config.json)
+| Slot | Field | Prototype value |
+|---|---|---|
+| Character + set | char_prompt.txt | red-haired woman rep, sage blouse, headset, cork-board office |
+| Performance | video_prompt.txt (timed beats + the one spoken line) | "Sir, you signed up on our website." |
+| Setup text | top_box.lines | "184th dial of the day" / "Still open to feedback" |
+| Caller rant 1 (3-5 words) | caller_lines[0] | "TAKE! ME! OFF! YOUR! LIST!!" |
+| Caller rant 2 (two sentences + sign-off) | caller_lines[1] | "LOSE MY NUMBER! FOREVER! I DON'T EVEN OWN A DOG! GOODBYE!!" |
+| Caller voice | caller_voice | ElevenLabs library voice "Bill" (not a clone) |
+| Tag / call to action | end_box.text | "Follow for more" + emoji (swap for a brand line) |
+
+The joke lands in rant 2: the caller reveals why the product is absurd for them ("I don't even own a dog" for
+pet insurance). For another product write the same reveal: "I DON'T EVEN HAVE A ROOF" (solar), "I'M NINETY-TWO"
+(gym), and so on. The product is never pitched; the brand shows only in the tag line or the post caption.
